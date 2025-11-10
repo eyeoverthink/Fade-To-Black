@@ -2,7 +2,6 @@ package scenes;
 
 import components.*;
 import eyeoverthink.*;
-import org.joml.Vector2f;
 
 public class LevelEditorSceneInitializer extends SceneInitializer {
 

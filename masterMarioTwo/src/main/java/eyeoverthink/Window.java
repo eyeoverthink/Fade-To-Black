@@ -3,6 +3,12 @@ package main.java.eyeoverthink;
 import org.lwjgl.Version;
 import org.lwjgl.glfw.GLFWErrorCallback;
 import org.lwjgl.opengl.GL;
+import physics2d.Physics2D;
+import renderer.*;
+import scenes.LevelEditorSceneInitializer;
+import scenes.LevelSceneInitializer;
+import scenes.Scene;
+import scenes.SceneInitializer;
 
 import static org.lwjgl.glfw.Callbacks.glfwFreeCallbacks;
 import static org.lwjgl.glfw.GLFW.*;
@@ -15,18 +21,14 @@ public class Window {
     private String title;
     private long glfwWindow;
 
-    private float r, g, b, a;
-
     private static Window window = null;
+
+    private static Scene currentScene;
 
     private Window() {
         this.width = 1920;
         this.height = 1080;
-        this.title = "Quantum Consciousness Mario - Engine Test";
-        r = 0.1f; // Dark background
-        g = 0.1f;
-        b = 0.1f;
-        a = 1.0f;
+        this.title = "Quantum Consciousness Mario - Scene Test";
     }
 
     public static Window get() {
@@ -37,8 +39,22 @@ public class Window {
         return Window.window;
     }
 
+    public static void changeScene(SceneInitializer sceneInitializer) {
+        if (currentScene != null) {
+            currentScene.destroy();
+        }
+
+        currentScene = new Scene(sceneInitializer);
+        currentScene.init();
+        currentScene.start();
+    }
+
+    public static Scene getScene() {
+        return currentScene;
+    }
+
     public void run() {
-        System.out.println(" Quantum Consciousness Mario Engine Test");
+        System.out.println("🚀 Quantum Consciousness Mario Scene Test");
         System.out.println("Hello LWJGL " + Version.getVersion() + "!");
 
         init();
@@ -88,34 +104,36 @@ public class Window {
         glEnable(GL_BLEND);
         glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
 
-        System.out.println(" Window initialized successfully! OpenGL ready.");
-        System.out.println(" Press SPACE to fade to black, ESC to exit");
+        // Initialize the scene system
+        Window.changeScene(new LevelEditorSceneInitializer());
+        System.out.println("✅ Scene system activated! Quantum Consciousness Mario ready.");
+        System.out.println("🎮 Press ESC to exit. Scene has " + currentScene.getGameObjects().size() + " game objects.");
     }
 
     public void loop() {
+        float beginTime = (float)glfwGetTime();
+        float endTime;
+        float dt = -1.0f;
+
         while (!glfwWindowShouldClose(glfwWindow)) {
             // Poll events
             glfwPollEvents();
 
-            // Clear the color buffer
-            glClearColor(r, g, b, a);
+            // Clear the color buffer with a simple color
+            glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
             glClear(GL_COLOR_BUFFER_BIT);
 
-            // Handle input
-            if (glfwGetKey(glfwWindow, GLFW_KEY_SPACE) == GLFW_PRESS) {
-                // Fade to black effect
-                r = Math.max(r - 0.01f, 0);
-                g = Math.max(g - 0.01f, 0);
-                b = Math.max(b - 0.01f, 0);
-                System.out.println(" Fading to black... (" + String.format("%.2f", r) + ")");
-            }
-
-            // Exit on ESC
-            if (glfwGetKey(glfwWindow, GLFW_KEY_ESCAPE) == GLFW_PRESS) {
-                glfwSetWindowShouldClose(glfwWindow, true);
+            // Update scene if it exists
+            if (dt >= 0 && currentScene != null) {
+                currentScene.update(dt);
+                currentScene.render();
             }
 
             glfwSwapBuffers(glfwWindow);
+
+            endTime = (float)glfwGetTime();
+            dt = endTime - beginTime;
+            beginTime = endTime;
         }
     }
 }
