@@ -1,33 +1,17 @@
 package scenes;
 
-
-// todo : this is our scene class - it save our scene and loads our scene -
-// todo : figure out how to incorporate 2bits serialization for reading levels -
-
-
-public class Scene {
-}
-
-
-// todo : mix 2bits and this method to save written game files as
-//  // todo: 1-10 - and alllow for creation in spreadsheets
-
-
-/*
-package scenes;
-
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import components.Component;
 import components.ComponentDeserializer;
-import imgui.ImGui;
-import jade.Camera;
-import jade.GameObject;
-import jade.GameObjectDeserializer;
-import jade.Transform;
+import eyeoverthink.Camera;
+import eyeoverthink.GameObject;
+import eyeoverthink.GameObjectDeserializer;
+import eyeoverthink.Transform;
 import org.joml.Vector2f;
 import physics2d.Physics2D;
 import renderer.Renderer;
+import scenes.SceneInitializer;
 
 import java.io.FileWriter;
 import java.io.IOException;
@@ -249,5 +233,3 @@ public class Scene {
         }
     }
 }
-
- */
