@@ -1,0 +1,13 @@
+<component name="libraryTable">
+  <library name="myLibs">
+    <CLASSES>
+      <root url="file://$PROJECT_DIR$/masterMarioTwo/myLibs" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="file://$PROJECT_DIR$/masterMarioTwo/myLibs" />
+    </SOURCES>
+    <jarDirectory url="file://$PROJECT_DIR$/masterMarioTwo/myLibs" recursive="false" />
+    <jarDirectory url="file://$PROJECT_DIR$/masterMarioTwo/myLibs" recursive="false" type="SOURCES" />
+  </library>
+</component>
